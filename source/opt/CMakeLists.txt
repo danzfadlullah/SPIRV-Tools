@@ -54,6 +54,7 @@ set(SPIRV_TOOLS_OPT_SOURCES
   eliminate_dead_output_stores_pass.h
   empty_pass.h
   feature_manager.h
+  fix_mali_spec_constant_composite_pass.h
   fix_storage_class.h
   flatten_decoration_pass.h
   fold.h
@@ -93,6 +94,11 @@ set(SPIRV_TOOLS_OPT_SOURCES
   loop_unroller.h
   loop_utils.h
   loop_unswitch_pass.h
+  mali_optimization_barrier_pass.h
+  mali_bitwise_scalar_pass.h
+  mali_clamp_zero_pass.h
+  mali_lockstep_pass.h
+  mali_pervertex_block_pass.h
   mem_pass.h
   merge_return_pass.h
   modify_maximal_reconvergence.h
@@ -110,6 +116,7 @@ set(SPIRV_TOOLS_OPT_SOURCES
   register_pressure.h
   relax_float_ops_pass.h
   canonicalize_ids_pass.h
+  remove_clip_cull_dist_pass.h
   remove_dontinline_pass.h
   remove_duplicates_pass.h
   remove_unused_interface_variables_pass.h
@@ -181,6 +188,7 @@ set(SPIRV_TOOLS_OPT_SOURCES
   eliminate_dead_members_pass.cpp
   eliminate_dead_output_stores_pass.cpp
   feature_manager.cpp
+  fix_mali_spec_constant_composite_pass.cpp
   fix_storage_class.cpp
   flatten_decoration_pass.cpp
   fold.cpp
@@ -219,6 +227,11 @@ set(SPIRV_TOOLS_OPT_SOURCES
   loop_utils.cpp
   loop_unroller.cpp
   loop_unswitch_pass.cpp
+  mali_optimization_barrier_pass.cpp
+  mali_bitwise_scalar_pass.cpp
+  mali_clamp_zero_pass.cpp
+  mali_lockstep_pass.cpp
+  mali_pervertex_block_pass.cpp
   mem_pass.cpp
   merge_return_pass.cpp
   modify_maximal_reconvergence.cpp
@@ -234,6 +247,7 @@ set(SPIRV_TOOLS_OPT_SOURCES
   register_pressure.cpp
   relax_float_ops_pass.cpp
   canonicalize_ids_pass.cpp
+  remove_clip_cull_dist_pass.cpp
   remove_dontinline_pass.cpp
   remove_duplicates_pass.cpp
   remove_unused_interface_variables_pass.cpp
@@ -288,6 +302,8 @@ target_include_directories(SPIRV-Tools-opt
 # We need the assembling and disassembling functionalities in the main library.
 target_link_libraries(SPIRV-Tools-opt
   PUBLIC ${SPIRV_TOOLS_FULL_VISIBILITY})
+
+target_compile_options(SPIRV-Tools-opt PRIVATE -Wno-error=unused-const-variable)
 
 set_property(TARGET SPIRV-Tools-opt PROPERTY FOLDER "SPIRV-Tools libraries")
 spvtools_check_symbol_exports(SPIRV-Tools-opt)

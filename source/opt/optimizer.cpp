@@ -676,6 +676,20 @@ bool Optimizer::RegisterPassFromFlag(const std::string& flag,
     RegisterPass(CreateResolveBindingConflictsPass());
   } else if (pass_name == "canonicalize-ids") {
     RegisterPass(CreateCanonicalizeIdsPass());
+  } else if (pass_name == "remove-clip-cull-dist") {
+    RegisterPass(CreateRemoveClipCullDistPass());
+  } else if (pass_name == "fix-mali-spec-constant-composite") {
+    RegisterPass(CreateFixMaliSpecConstantCompositePass());
+  } else if (pass_name == "mali-optimization-barrier") {
+    RegisterPass(CreateMaliOptimizationBarrierPass());
+  } else if (pass_name == "mali-bitwise-scalar") {
+    RegisterPass(CreateMaliBitwiseScalarPass());
+  } else if (pass_name == "mali-clamp-zero") {
+    RegisterPass(CreateMaliClampZeroPass());
+  } else if (pass_name == "mali-pervertex-block") {
+    RegisterPass(CreateMaliPerVertexBlockPass());
+  } else if (pass_name == "mali-lockstep") {
+    RegisterPass(CreateMaliLockstepPass());
   } else {
     Errorf(consumer(), nullptr, {},
            "Unknown flag '--%s'. Use --help for a list of valid flags",
@@ -1268,6 +1282,42 @@ Optimizer::PassToken CreateResolveBindingConflictsPass() {
 Optimizer::PassToken CreateCanonicalizeIdsPass() {
   return MakeUnique<Optimizer::PassToken::Impl>(
       MakeUnique<opt::CanonicalizeIdsPass>());
+}
+
+Optimizer::PassToken CreateRemoveClipCullDistPass() {
+  return MakeUnique<Optimizer::PassToken::Impl>(
+      MakeUnique<opt::LowerClipCullDistancePass>());
+}
+
+Optimizer::PassToken CreateFixMaliSpecConstantCompositePass() {
+  return MakeUnique<Optimizer::PassToken::Impl>(
+      MakeUnique<opt::FixMaliSpecConstantCompositePass>());
+}
+
+Optimizer::PassToken CreateMaliOptimizationBarrierPass() {
+  return MakeUnique<Optimizer::PassToken::Impl>(
+      MakeUnique<opt::MaliOptimizationBarrierPass>());
+}
+
+Optimizer::PassToken CreateMaliBitwiseScalarPass(bool rewrite_all) {
+  return MakeUnique<Optimizer::PassToken::Impl>(
+      MakeUnique<opt::MaliBitwiseScalarPass>(rewrite_all));
+}
+
+Optimizer::PassToken CreateMaliClampZeroPass(bool rewrite_all,
+                                             bool bitfield_insert) {
+  return MakeUnique<Optimizer::PassToken::Impl>(
+      MakeUnique<opt::MaliClampZeroPass>(rewrite_all, bitfield_insert));
+}
+
+Optimizer::PassToken CreateMaliPerVertexBlockPass() {
+  return MakeUnique<Optimizer::PassToken::Impl>(
+      MakeUnique<opt::MaliPerVertexBlockPass>());
+}
+
+Optimizer::PassToken CreateMaliLockstepPass() {
+  return MakeUnique<Optimizer::PassToken::Impl>(
+      MakeUnique<opt::MaliLockstepPass>());
 }
 
 }  // namespace spvtools
